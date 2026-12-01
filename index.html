@@ -6,6 +6,15 @@
 <meta name="description" content="Al-Momin Mostafa is a Flutter engineer building offline-first mobile apps, including Thryvo Cal.">
 <meta name="theme-color" content="#F4F0E8">
 <title>Al-Momin Mostafa · Mobile engineer</title>
+<script>
+(function(){
+  var root=document.documentElement, stored=null;
+  try{stored=localStorage.getItem("theme");}catch(e){}
+  if(stored==="light"||stored==="dark") root.setAttribute("data-theme",stored);
+  var dark=stored==="dark"||(stored!=="light"&&window.matchMedia("(prefers-color-scheme: dark)").matches);
+  root.setAttribute("data-mode",dark?"dark":"light");
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
@@ -23,6 +32,9 @@
   --accent-rgb:193,80,42;
   --on-accent:#FFFFFF;
   --ok:#173D31;
+  --btn-bg:#173D31;
+  --btn-bg-hover:#102D25;
+  --line-strong:#BBB2A2;
   --cream-rgb:247,241,230;
   --header-bg:rgba(244,240,232,.86);
   --header-line:rgba(216,209,196,.8);
@@ -34,6 +46,60 @@
   --display:"Instrument Serif",Georgia,"Times New Roman",serif;
   --sans:"Manrope","Helvetica Neue",Arial,sans-serif;
   color-scheme:light;
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0C0E0D;
+  --surface:#171C19;
+  --ink:#F1EDE3;
+  --muted:#9FA9A3;
+  --line:#2A312D;
+  --green:#1B241F;
+  --green-deep:#0E1310;
+  --cream:#F4EFE4;
+  --cream-rgb:244,239,228;
+  --header-bg:rgba(12,14,13,.82);
+  --header-line:rgba(42,49,45,.9);
+  --strip-bg:rgba(23,28,25,.55);
+  --ok:#7FC29E;
+  --btn-bg:#26342C;
+  --btn-bg-hover:#31443A;
+  --line-strong:#3C463F;
+  --accent:#C97B3D;
+  --accent-text:#C97B3D;
+  --accent-soft:#3A2A1E;
+  --accent-light:#E9B183;
+  --accent-rgb:201,123,61;
+  --on-accent:#141414;
+  --shadow:0 34px 70px -38px rgba(0,0,0,.7);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0C0E0D;
+    --surface:#171C19;
+    --ink:#F1EDE3;
+    --muted:#9FA9A3;
+    --line:#2A312D;
+    --green:#1B241F;
+    --green-deep:#0E1310;
+    --cream:#F4EFE4;
+    --cream-rgb:244,239,228;
+    --header-bg:rgba(12,14,13,.82);
+    --header-line:rgba(42,49,45,.9);
+    --strip-bg:rgba(23,28,25,.55);
+    --ok:#7FC29E;
+    --btn-bg:#26342C;
+    --btn-bg-hover:#31443A;
+    --line-strong:#3C463F;
+    --accent:#C97B3D;
+    --accent-text:#C97B3D;
+    --accent-soft:#3A2A1E;
+    --accent-light:#E9B183;
+    --accent-rgb:201,123,61;
+    --on-accent:#141414;
+    --shadow:0 34px 70px -38px rgba(0,0,0,.7);
+  }
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%}
@@ -53,6 +119,13 @@ p{text-wrap:pretty}
 /* ── Header ─────────────────────────────────────────── */
 .site-header{position:sticky;top:0;z-index:50;background:var(--header-bg);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--header-line)}
 .site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:78px}
+.header-left{display:flex;align-items:center;gap:14px;min-width:0}
+.theme-toggle{display:grid;place-items:center;width:38px;height:38px;flex:none;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--ink);cursor:pointer;transition:background-color .18s ease,border-color .18s ease,transform .18s ease}
+.theme-toggle:hover{border-color:var(--ink);transform:translateY(-1px)}
+.theme-toggle svg{width:16px;height:16px}
+.theme-toggle .icon-sun{display:none}
+:root[data-mode="dark"] .theme-toggle .icon-sun{display:block}
+:root[data-mode="dark"] .theme-toggle .icon-moon{display:none}
 .brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none}
 .brand-mark{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--green);color:var(--cream);font:800 .72rem var(--sans);letter-spacing:.07em}
 .brand-text{display:flex;flex-direction:column;line-height:1.1;gap:3px}
@@ -65,8 +138,8 @@ p{text-wrap:pretty}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 21px;border:1px solid transparent;border-radius:999px;text-decoration:none;font:700 .82rem var(--sans);letter-spacing:.01em;white-space:nowrap;cursor:pointer;transition:transform .18s ease,background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease}
 .btn:hover{transform:translateY(-2px)}
 .btn svg{width:15px;height:15px;flex:none}
-.btn-dark{background:var(--green);color:var(--cream)}
-.btn-dark:hover{background:var(--green-deep)}
+.btn-dark{background:var(--btn-bg);color:var(--cream)}
+.btn-dark:hover{background:var(--btn-bg-hover)}
 .btn-line{background:transparent;color:var(--ink);border-color:var(--line)}
 .btn-line:hover{border-color:var(--ink)}
 .btn-rust{background:var(--accent);color:var(--on-accent)}
@@ -178,7 +251,7 @@ p{text-wrap:pretty}
 /* ── Approach ───────────────────────────────────────── */
 .approach-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
 .approach-card{display:flex;flex-direction:column;justify-content:space-between;min-height:208px;padding:25px;border:1px solid var(--line);border-radius:22px;background:transparent;transition:transform .2s ease,background-color .2s ease,border-color .2s ease}
-.approach-card:hover{transform:translateY(-4px);border-color:#bbb2a2;background:var(--surface)}
+.approach-card:hover{transform:translateY(-4px);border-color:var(--line-strong);background:var(--surface)}
 .num{font:800 .66rem var(--sans);letter-spacing:.12em;color:var(--accent-text)}
 .approach-card h3{margin:28px 0 8px;font:800 1.02rem var(--sans);letter-spacing:-.02em}
 .approach-card p{margin:0;color:var(--muted);font-size:.89rem;line-height:1.72}
@@ -186,7 +259,7 @@ p{text-wrap:pretty}
 /* ── Writing ────────────────────────────────────────── */
 .posts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .post{display:flex;flex-direction:column;justify-content:space-between;gap:34px;min-height:286px;padding:30px;border:1px solid var(--line);border-radius:26px;background:var(--surface);text-decoration:none;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
-.post:hover{transform:translateY(-4px);border-color:#bbb2a2;box-shadow:0 24px 48px -34px rgba(21,37,31,.4)}
+.post:hover{transform:translateY(-4px);border-color:var(--line-strong);box-shadow:0 24px 48px -34px rgba(21,37,31,.4)}
 .post-meta{font:800 .66rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--accent-text)}
 .post h3{margin:13px 0 12px;font:400 clamp(1.7rem,2.7vw,2.35rem)/1.04 var(--display);letter-spacing:-.025em}
 .post p{max-width:47ch;margin:0;color:var(--muted);font-size:.9rem;line-height:1.72}
@@ -267,13 +340,19 @@ p{text-wrap:pretty}
 
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="#top">
-      <span class="brand-mark" aria-hidden="true">AM</span>
-      <span class="brand-text">
-        <strong>Al-Momin Mostafa</strong>
-        <span>Flutter engineer</span>
-      </span>
-    </a>
+    <div class="header-left">
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+      </button>
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">AM</span>
+        <span class="brand-text">
+          <strong>Al-Momin Mostafa</strong>
+          <span>Flutter engineer</span>
+        </span>
+      </a>
+    </div>
 
     <nav class="nav" aria-label="Sections">
       <a href="#work">Work</a>
@@ -295,7 +374,7 @@ p{text-wrap:pretty}
       <div class="hero-copy">
         <p class="eyebrow">Flutter engineer · Dhaka, Bangladesh</p>
         <h1>Apps that keep working when the <em>signal</em> doesn’t.</h1>
-        <p class="hero-lede">I’m <strong>Al-Momin Mostafa</strong>, a Flutter engineer building offline-first apps. I’ve been writing code since 2014, when I was 14, and I’ve worked professionally on mobile apps for more than four years. Today I’m the founder and lead engineer at Thryvo, where I build Thryvo Cal, a free calorie tracker, and I’m learning to write a sync engine for it.</p>
+        <p class="hero-lede">I’m <strong>Al-Momin Mostafa</strong>, a Flutter engineer building offline-first apps. I’ve been writing code since 2014, when I was 14, and I’ve worked professionally on mobile apps for more than four years. Currently working on Thryvo Cal as founding engineer.</p>
 
         <div class="actions">
           <a class="btn btn-dark" href="Flutter_Engineer_Resume_Al-Momin_Mostafa.pdf" download="Al-Momin_Mostafa_Resume.pdf">
@@ -665,6 +744,43 @@ p{text-wrap:pretty}
   });
 
   render();
+})();
+</script>
+<script>
+(function(){
+  var root=document.documentElement;
+  var btn=document.getElementById("theme-toggle");
+  var meta=document.querySelector('meta[name="theme-color"]');
+  var media=window.matchMedia("(prefers-color-scheme: dark)");
+
+  function current(){
+    var set=root.getAttribute("data-theme");
+    if(set==="light"||set==="dark") return set;
+    return media.matches?"dark":"light";
+  }
+
+  function sync(){
+    var mode=current();
+    var dark=mode==="dark";
+    btn.dataset.mode=mode;
+    root.setAttribute("data-mode",mode);
+    var label=dark?"Switch to light theme":"Switch to dark theme";
+    btn.setAttribute("aria-label",label);
+    btn.setAttribute("title",label);
+    if(meta) meta.setAttribute("content",dark?"#0C0E0D":"#F4F0E8");
+  }
+
+  btn.addEventListener("click",function(){
+    var next=current()==="dark"?"light":"dark";
+    root.setAttribute("data-theme",next);
+    try{localStorage.setItem("theme",next);}catch(e){}
+    sync();
+  });
+
+  if(media.addEventListener) media.addEventListener("change",sync);
+  else if(media.addListener) media.addListener(sync);
+
+  sync();
 })();
 </script>
 </body>

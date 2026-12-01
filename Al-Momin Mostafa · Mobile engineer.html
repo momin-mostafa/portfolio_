@@ -50,10 +50,18 @@ nav a:hover{color:var(--ink)}
 .hero{display:grid;grid-template-columns:1.15fr 1fr;gap:2.5rem;align-items:center;padding:3rem 0 4rem}
 .hero h1{font-size:clamp(2.6rem,8vw,4.6rem);font-weight:800;letter-spacing:-.035em}
 .hero .role{font:600 1.15rem var(--display);margin:1.1rem 0 .8rem}
+.hero-side{display:grid;gap:1rem;min-width:0}
 .btns{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.4rem}
-.btn{font:600 .98rem var(--display);padding:.7rem 1.15rem;border-radius:999px;text-decoration:none;border:2px solid var(--accent);cursor:pointer;min-height:44px;display:inline-flex;align-items:center}
+.btn{font:600 .98rem var(--display);padding:.7rem 1.15rem;border-radius:999px;text-decoration:none;border:2px solid var(--accent);cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:.4rem}
+.btn svg{width:1.05em;height:1.05em;flex:none}
 .btn.primary{background:var(--accent);color:var(--accent-ink)}
 .btn.ghost{background:transparent;color:var(--accent)}
+
+/* portrait */
+.portrait-card{margin:0;background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:.75rem}
+.portrait-card img{display:block;width:100%;height:clamp(190px,26vw,240px);object-fit:cover;object-position:50% 42%;border-radius:12px;background:var(--bg)}
+.portrait-card figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:.75rem;padding:.85rem .35rem .15rem;font:800 .98rem var(--display);flex-wrap:wrap}
+.portrait-card figcaption span{font-weight:600;color:var(--muted);font-size:.9rem}
 
 /* sync demo: the one memorable element */
 .demo{background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:1.1rem}
@@ -135,21 +143,32 @@ footer{padding:2.5rem 0 3rem;border-top:1px solid var(--line)}
         <p class="muted">I’ve been writing code since 2014, when I was 14, and I’ve worked professionally on mobile apps for more than four years. Today I’m the founder and lead engineer at Thryvo, where I build Thryvo Cal, a free calorie tracker, and I’m learning to write a sync engine for it.</p>
         <div class="btns">
           <a class="btn primary" href="https://thryvo.org/thryvo_cal">See Thryvo Cal</a>
+          <a class="btn ghost" href="Flutter_Engineer_Resume_Al-Momin_Mostafa.pdf" download="Al-Momin_Mostafa_Resume.pdf">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+            Download résumé
+          </a>
           <a class="btn ghost" href="#contact">Get in touch</a>
         </div>
       </div>
 
-      <div class="demo" id="demo" aria-labelledby="demo-title">
-        <div class="demo-top">
-          <strong id="demo-title">Try the idea</strong>
-          <span class="net" aria-live="polite"><span class="dot"></span><span id="netlabel">Online</span></span>
+      <div class="hero-side">
+        <figure class="portrait-card">
+          <img src="profile.jpg" alt="Al-Momin Mostafa" width="675" height="900">
+          <figcaption>Al-Momin Mostafa <span>Flutter engineer · Dhaka</span></figcaption>
+        </figure>
+
+        <div class="demo" id="demo" aria-labelledby="demo-title">
+          <div class="demo-top">
+            <strong id="demo-title">Try the idea</strong>
+            <span class="net" aria-live="polite"><span class="dot"></span><span id="netlabel">Online</span></span>
+          </div>
+          <ul class="entries" id="entries"></ul>
+          <div class="demo-actions">
+            <button class="btn primary" id="log" type="button">Log a meal</button>
+            <button class="btn ghost" id="toggle" type="button" aria-pressed="false">Go offline</button>
+          </div>
+          <p class="note">A small demo. Meals logged offline are saved on the device first, then sync when you’re back online.</p>
         </div>
-        <ul class="entries" id="entries"></ul>
-        <div class="demo-actions">
-          <button class="btn primary" id="log" type="button">Log a meal</button>
-          <button class="btn ghost" id="toggle" type="button" aria-pressed="false">Go offline</button>
-        </div>
-        <p class="note">A small demo. Meals logged offline are saved on the device first, then sync when you’re back online.</p>
       </div>
     </div>
   </div>
@@ -246,6 +265,7 @@ footer{padding:2.5rem 0 3rem;border-top:1px solid var(--line)}
       <a href="https://www.linkedin.com/in/al-momin-mostafa/">LinkedIn</a>
       <a href="https://github.com/momin-mostafa">GitHub</a>
       <a href="https://x.com/thryvofficial">X</a>
+      <a href="Flutter_Engineer_Resume_Al-Momin_Mostafa.pdf" download="Al-Momin_Mostafa_Resume.pdf">Résumé (PDF)</a>
     </div>
     <p class="small">Based in Dhaka, Bangladesh · © 2026 Al-Momin Mostafa</p>
   </div>

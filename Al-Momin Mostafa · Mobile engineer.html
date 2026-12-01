@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Al-Momin Mostafa · Mobile engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F1F4F2; --surface:#FFFFFF; --ink:#15262C; --muted:#4F626A; --line:#C9D4D0;
+  --accent:#0E7C6B; --accent-ink:#FFFFFF; --warn:#A85F00;
+  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --body:"Literata",Georgia,"Times New Roman",serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1B1F; --surface:#172830; --ink:#E6EEEB; --muted:#9FB1B3; --line:#2B4047;
+    --accent:#4FD1B5; --accent-ink:#0F1B1F; --warn:#F2B84B; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1B1F; --surface:#172830; --ink:#E6EEEB; --muted:#9FB1B3; --line:#2B4047;
+  --accent:#4FD1B5; --accent-ink:#0F1B1F; --warn:#F2B84B; color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.7 var(--body)}
+a{color:var(--accent);text-underline-offset:.2em}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:960px;margin:0 auto;padding:0 1.25rem}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0}
+h2{font-size:clamp(1.6rem,4vw,2.1rem);font-weight:800;letter-spacing:-.02em;margin-bottom:1rem}
+section{padding:3.5rem 0;border-top:1px solid var(--line)}
+p{margin:0 0 1rem;max-width:62ch}
+.muted{color:var(--muted)}
+
+/* nav */
+header .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:1.25rem;padding-bottom:1.25rem;gap:1rem;flex-wrap:wrap}
+.logo{font:800 1.05rem var(--display);color:var(--ink);text-decoration:none}
+nav{display:flex;gap:1.25rem;font:600 .95rem var(--display)}
+nav a{color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--ink)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.15fr 1fr;gap:2.5rem;align-items:center;padding:3rem 0 4rem}
+.hero h1{font-size:clamp(2.6rem,8vw,4.6rem);font-weight:800;letter-spacing:-.035em}
+.hero .role{font:600 1.15rem var(--display);margin:1.1rem 0 .8rem}
+.btns{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.4rem}
+.btn{font:600 .98rem var(--display);padding:.7rem 1.15rem;border-radius:999px;text-decoration:none;border:2px solid var(--accent);cursor:pointer;min-height:44px;display:inline-flex;align-items:center}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:transparent;color:var(--accent)}
+
+/* sync demo: the one memorable element */
+.demo{background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:1.1rem}
+.demo-top{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.9rem}
+.demo-top strong{font:800 1rem var(--display)}
+.net{display:inline-flex;align-items:center;gap:.5rem;font:600 .85rem var(--display);padding:.35rem .7rem;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.dot{width:.6rem;height:.6rem;border-radius:50%;background:var(--accent)}
+.demo.off .dot{background:var(--warn)}
+.entries{list-style:none;margin:0 0 1rem;padding:0;min-height:11.5rem}
+.entries li{display:flex;justify-content:space-between;gap:.75rem;align-items:baseline;padding:.6rem 0;border-bottom:1px dashed var(--line);font-size:.98rem}
+.entries .kcal{font:600 .9rem var(--display);color:var(--muted);white-space:nowrap}
+.st{font:600 .8rem var(--display);white-space:nowrap}
+.st.pending{color:var(--warn)}
+.st.synced{color:var(--accent)}
+.demo-actions{display:flex;gap:.6rem;flex-wrap:wrap}
+.demo-actions .btn{padding:.5rem .95rem;font-size:.9rem}
+.note{font-size:.85rem;color:var(--muted);margin:.8rem 0 0}
+
+/* project */
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.feature h3{font-size:1.6rem;font-weight:800;margin-bottom:.6rem}
+.facts{margin:0;display:grid;gap:1rem}
+.facts div{border-left:3px solid var(--accent);padding-left:1rem}
+.facts dt{font:800 1rem var(--display);margin-bottom:.15rem}
+.facts dd{margin:0;color:var(--muted);font-size:.98rem}
+
+/* experience */
+.roles{list-style:none;margin:0;padding:0 0 0 1.25rem;border-left:2px solid var(--line)}
+.roles li{position:relative;padding:0 0 1.75rem}
+.roles li::before{content:"";position:absolute;left:calc(-1.25rem - 6px);top:.5rem;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.roles h3{font-size:1.2rem;font-weight:800}
+.when{font:600 .9rem var(--display);color:var(--muted);margin:.2rem 0 .5rem}
+.roles p{margin:0 0 .5rem;font-size:1rem}
+.edu{margin-top:.5rem;color:var(--muted)}
+
+/* stack */
+.stack{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1.5rem 2rem;margin:0}
+.stack dt{font:800 1rem var(--display);margin-bottom:.2rem}
+.stack dd{margin:0;color:var(--muted);font-size:.98rem}
+
+/* writing */
+.posts{list-style:none;margin:0;padding:0}
+.posts li{padding:1rem 0;border-bottom:1px solid var(--line)}
+.posts a{font:800 1.2rem var(--display);text-decoration:none}
+.posts a:hover{text-decoration:underline}
+.posts p{margin:.3rem 0 0;color:var(--muted);font-size:.98rem}
+
+footer{padding:2.5rem 0 3rem;border-top:1px solid var(--line)}
+.links{display:flex;gap:1.25rem;flex-wrap:wrap;font:600 1rem var(--display);margin-top:1rem}
+.small{font-size:.88rem;color:var(--muted);margin-top:1.5rem}
+
+@media (max-width:760px){
+  .hero,.feature{grid-template-columns:1fr}
+  .hero{padding-top:1.5rem}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">Al-Momin Mostafa</a>
+    <nav aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#how">How I build</a>
+      <a href="#writing">Writing</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <h1>Apps that keep working when the signal doesn’t.</h1>
+        <p class="role">I’m Al-Momin Mostafa, a Flutter engineer building offline-first apps.</p>
+        <p class="muted">I’ve been writing code since 2014, when I was 14, and I’ve worked professionally on mobile apps for more than four years. Today I’m the founder and lead engineer at Thryvo, where I build Thryvo Cal, a free calorie tracker, and I’m learning to write a sync engine for it.</p>
+        <div class="btns">
+          <a class="btn primary" href="https://thryvo.org/thryvo_cal">See Thryvo Cal</a>
+          <a class="btn ghost" href="#contact">Get in touch</a>
+        </div>
+      </div>
+
+      <div class="demo" id="demo" aria-labelledby="demo-title">
+        <div class="demo-top">
+          <strong id="demo-title">Try the idea</strong>
+          <span class="net" aria-live="polite"><span class="dot"></span><span id="netlabel">Online</span></span>
+        </div>
+        <ul class="entries" id="entries"></ul>
+        <div class="demo-actions">
+          <button class="btn primary" id="log" type="button">Log a meal</button>
+          <button class="btn ghost" id="toggle" type="button" aria-pressed="false">Go offline</button>
+        </div>
+        <p class="note">A small demo. Meals logged offline are saved on the device first, then sync when you’re back online.</p>
+      </div>
+    </div>
+  </div>
+
+  <section id="work">
+    <div class="wrap">
+      <h2>Thryvo Cal</h2>
+      <div class="feature">
+        <div>
+          <h3>Snap a meal, know what’s in it.</h3>
+          <p>A calorie and macro tracker that identifies food from a photo. It’s free, has no ads or paywalls, and it was built because I was frustrated by trackers that lock basic features behind a subscription.</p>
+          <p>It recognizes home-cooked Bengali and Desi dishes like dal, curries and shak, which most trackers handle poorly. It’s in closed testing on Google Play.</p>
+          <div class="btns">
+            <a class="btn primary" href="https://thryvo.org/thryvo_cal">Join the test</a>
+            <a class="btn ghost" href="https://github.com/momin-mostafa/thryvo_cal">View on GitHub</a>
+          </div>
+        </div>
+        <dl class="facts">
+          <div><dt>Offline-first</dt><dd>The home screen and nutrition data load without a connection, so logging a meal never waits on the network.</dd></div>
+          <div><dt>Private by design</dt><dd>Food classification runs on the device with TensorFlow Lite (LiteRT). Meal photos and health metrics stay private, and the data is never sold.</dd></div>
+          <div><dt>Built to stay free</dt><dd>On-device AI and offline-first keep running costs low enough to keep the app free.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <h2>Experience</h2>
+      <ol class="roles">
+        <li>
+          <h3>Founder and lead engineer, Thryvo</h3>
+          <div class="when">Aug 2026 to present</div>
+          <p>Took Thryvo Cal from idea to closed testing on Google Play on my own: product, Flutter app, Supabase backend, Play Console release, and privacy and data deletion compliance. I also shipped a free macro calculator (BMR, TDEE and macros) and the product site.</p>
+        </li>
+        <li>
+          <h3>Senior software engineer, Semmel Health</h3>
+          <div class="when">Jan to Jul 2026 · Malaysia, remote</div>
+          <p>The sole engineer on a health tech app that helps audit hospitals, taken from idea to prototype with Flutter, Dart, TypeScript, Supabase and PostgreSQL. I designed it to reduce the mental load of detecting hospital-associated infections, and iterated six times as the business logic changed.</p>
+        </li>
+        <li>
+          <h3>Software engineer II, biniyog.io</h3>
+          <div class="when">Sep 2023 to Dec 2025 · Dhaka</div>
+          <p>Worked on the Android and iOS consumer apps as they grew from 1k to 15k active users, with engagement up 29% and conversion up 18%. As the solo mobile engineer I shipped two major releases, raised performance from 58 to 120+ FPS, grew test coverage from 0% to 27.3% with test-driven development, and automated testing and deployment with GitHub Actions.</p>
+        </li>
+        <li>
+          <h3>Mobile application specialist, Parallaxlogic Infotech</h3>
+          <div class="when">Mar 2022 to Oct 2023 · Dhaka</div>
+          <p>Built hotel booking, social media and multivendor e-commerce apps. I delivered offline-first features with the repository pattern and local databases (Hive, SQLite and Isar), where my interest in offline-first began.</p>
+        </li>
+      </ol>
+      <p class="edu">BSc in Computer Science and IT, Shanto-Mariam University of Creative Technology, 2023. CGPA 3.88 out of 4. ACM ICPC regional participant.</p>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <h2>How I build</h2>
+      <p>I use small, focused pull requests and keep features in their own folders. I choose the simplest structure that stays testable, and I add complexity only when the app needs it.</p>
+      <dl class="stack">
+        <div><dt>Architecture</dt><dd>Feature-first Clean MVVM with an offline-first repository.</dd></div>
+        <div><dt>State</dt><dd>ChangeNotifier and Provider.</dd></div>
+        <div><dt>Storage</dt><dd>SQLite on the device, with a Supabase backend.</dd></div>
+        <div><dt>Quality</dt><dd>Unit tests with mocked repositories, run in plain Dart.</dd></div>
+        <div><dt>On-device ML</dt><dd>TensorFlow Lite (LiteRT) for image classification.</dd></div>
+        <div><dt>Delivery</dt><dd>GitHub Actions CI/CD, gradual rollouts and feature flags.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="writing">
+    <div class="wrap">
+      <h2>Writing</h2>
+      <ul class="posts">
+        <li>
+          <a href="https://thryvo.org/architectural_comparisons.html">Architectural comparison guide</a>
+          <p>How the architecture behind Thryvo Cal compares with BLoC, Redux and traditional Clean Architecture, and why I chose it.</p>
+        </li>
+        <li>
+          <a href="https://thryvo.org/thryvo-blog">The Thryvo blog</a>
+          <p>Posts about building Thryvo Cal and the journey so far.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Let’s talk</h2>
+    <p>I’m happy to hear from testers, other developers, and anyone working on offline-first apps.</p>
+    <div class="links">
+      <a href="mailto:mominmostafa.g@outlook.com">Email</a>
+      <a href="https://www.linkedin.com/in/al-momin-mostafa/">LinkedIn</a>
+      <a href="https://github.com/momin-mostafa">GitHub</a>
+      <a href="https://x.com/thryvofficial">X</a>
+    </div>
+    <p class="small">Based in Dhaka, Bangladesh · © 2026 Al-Momin Mostafa</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var meals=[["Dal and rice","540 kcal"],["Chicken curry","410 kcal"],["Egg and toast","320 kcal"],["Shak bhaji","180 kcal"],["Oats and banana","350 kcal"]];
+  var list=[
+    {n:"Oats and banana",k:"350 kcal",s:"synced"},
+    {n:"Chicken curry",k:"410 kcal",s:"synced"}
+  ];
+  var next=0, online=true, busy=false;
+  var ul=document.getElementById("entries"), demo=document.getElementById("demo");
+  var label=document.getElementById("netlabel"), toggle=document.getElementById("toggle");
+
+  function render(){
+    ul.innerHTML="";
+    list.forEach(function(e){
+      var li=document.createElement("li");
+      var left=document.createElement("span");
+      left.textContent=e.n+" ";
+      var k=document.createElement("span");
+      k.className="kcal"; k.textContent="· "+e.k;
+      left.appendChild(k);
+      var st=document.createElement("span");
+      st.className="st "+e.s;
+      st.textContent=e.s==="synced"?"Synced":"Saved on device";
+      li.appendChild(left); li.appendChild(st); ul.appendChild(li);
+    });
+  }
+
+  document.getElementById("log").addEventListener("click",function(){
+    var m=meals[next%meals.length]; next++;
+    list.unshift({n:m[0],k:m[1],s:online?"synced":"pending"});
+    if(list.length>4) list.pop();
+    render();
+  });
+
+  function flush(){
+    if(busy) return; busy=true;
+    var pending=list.filter(function(e){return e.s==="pending"});
+    pending.reverse().forEach(function(e,i){
+      setTimeout(function(){
+        if(online){ e.s="synced"; render(); }
+        if(i===pending.length-1) busy=false;
+      },500*(i+1));
+    });
+    if(!pending.length) busy=false;
+  }
+
+  toggle.addEventListener("click",function(){
+    online=!online;
+    demo.classList.toggle("off",!online);
+    label.textContent=online?"Online":"Offline";
+    toggle.textContent=online?"Go offline":"Go online";
+    toggle.setAttribute("aria-pressed",String(!online));
+    if(online) flush();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

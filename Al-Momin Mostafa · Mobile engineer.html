@@ -3,271 +3,600 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Al-Momin Mostafa is a Flutter engineer building offline-first mobile apps, including Thryvo Cal.">
+<meta name="theme-color" content="#F4F0E8">
 <title>Al-Momin Mostafa · Mobile engineer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#F1F4F2; --surface:#FFFFFF; --ink:#15262C; --muted:#4F626A; --line:#C9D4D0;
-  --accent:#0E7C6B; --accent-ink:#FFFFFF; --warn:#A85F00;
-  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
-  --body:"Literata",Georgia,"Times New Roman",serif;
-  box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px);
-  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#F4F0E8;
+  --surface:#FCFAF5;
+  --ink:#15251F;
+  --muted:#5D6B64;
+  --line:#D8D1C4;
+  --accent:#A34425;
+  --accent-soft:#EBCFBF;
+  --green:#173D31;
+  --green-deep:#102D25;
+  --cream:#F7F1E6;
+  --shadow:0 34px 70px -38px rgba(21,37,31,.45);
+  --display:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --sans:"Manrope","Helvetica Neue",Arial,sans-serif;
   color-scheme:light;
 }
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#0F1B1F; --surface:#172830; --ink:#E6EEEB; --muted:#9FB1B3; --line:#2B4047;
-    --accent:#4FD1B5; --accent-ink:#0F1B1F; --warn:#F2B84B; color-scheme:dark;
-  }
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit}
+h1,h2,h3{text-wrap:balance}
+p{text-wrap:pretty}
+::selection{background:var(--accent);color:#fff}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+.wrap{width:min(1180px,calc(100% - 64px));margin-inline:auto}
+.skip-link{position:absolute;left:16px;top:-72px;z-index:100;background:var(--green);color:var(--cream);text-decoration:none;padding:12px 18px;border-radius:999px;font:700 .82rem var(--sans)}
+.skip-link:focus{top:16px}
+
+/* ── Header ─────────────────────────────────────────── */
+.site-header{position:sticky;top:0;z-index:50;background:rgba(244,240,232,.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(216,209,196,.8)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:78px}
+.brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none}
+.brand-mark{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--green);color:var(--cream);font:800 .72rem var(--sans);letter-spacing:.07em}
+.brand-text{display:flex;flex-direction:column;line-height:1.1;gap:3px}
+.brand-text strong{font:800 .94rem var(--sans);letter-spacing:-.02em}
+.brand-text span{font:600 .72rem var(--sans);letter-spacing:.04em;color:var(--muted)}
+.nav{display:flex;align-items:center;gap:clamp(18px,2.4vw,32px)}
+.nav a{font:700 .74rem var(--sans);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:var(--muted);transition:color .18s ease}
+.nav a:hover{color:var(--ink)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 21px;border:1px solid transparent;border-radius:999px;text-decoration:none;font:700 .82rem var(--sans);letter-spacing:.01em;white-space:nowrap;cursor:pointer;transition:transform .18s ease,background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:15px;height:15px;flex:none}
+.btn-dark{background:var(--green);color:var(--cream)}
+.btn-dark:hover{background:var(--green-deep)}
+.btn-line{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn-line:hover{border-color:var(--ink)}
+.btn-rust{background:var(--accent);color:#fff}
+.btn-rust:hover{background:#9d4325}
+.btn-light-line{color:var(--cream);border-color:rgba(247,241,230,.28);background:transparent}
+.btn-light-line:hover{border-color:rgba(247,241,230,.7)}
+.btn-small{min-height:40px;padding-inline:16px;font-size:.76rem}
+
+/* ── Hero ───────────────────────────────────────────── */
+.hero{padding:clamp(3.5rem,8vw,7rem) 0 clamp(3rem,6vw,5.5rem);position:relative}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(300px,.86fr);align-items:center;gap:clamp(2.5rem,6vw,5.5rem)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;margin:0 0 24px;font:800 .72rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(180,81,46,.13);flex:none}
+.hero h1{margin:0;font:400 clamp(3.3rem,7.2vw,6.3rem)/.95 var(--display);letter-spacing:-.035em}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero-lede{margin:28px 0 0;max-width:55ch;font-size:clamp(1.02rem,1.25vw,1.14rem);line-height:1.75;color:var(--muted)}
+.hero-lede strong{color:var(--ink);font-weight:700}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:11px;margin-top:32px}
+.hero-stats{display:flex;flex-wrap:wrap;gap:0;margin-top:42px;padding-top:24px;border-top:1px solid var(--line)}
+.hero-stats div{min-width:135px;padding-right:26px;margin-right:26px;border-right:1px solid var(--line)}
+.hero-stats div:last-child{border-right:0;margin-right:0;padding-right:0}
+.hero-stats strong{display:block;font:400 1.85rem/1 var(--display);letter-spacing:-.02em}
+.hero-stats span{display:block;margin-top:6px;font:700 .66rem var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.hero-visual{position:relative;width:100%;max-width:430px;justify-self:end}
+.portrait{margin:0;padding:10px;background:var(--surface);border:1px solid var(--line);border-radius:210px 210px 30px 30px;box-shadow:var(--shadow)}
+.portrait img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 42%;border-radius:200px 200px 21px 21px;background:var(--line)}
+.portrait figcaption{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 8px 5px;font:800 .8rem/1.4 var(--sans)}
+.portrait figcaption span:last-child{font-weight:600;color:var(--muted);text-align:right}
+.photo-note{position:absolute;left:-18px;bottom:72px;display:inline-flex;align-items:center;gap:9px;padding:10px 15px;border:1px solid var(--line);border-radius:999px;background:var(--surface);box-shadow:0 16px 40px -24px rgba(21,37,31,.5);font:800 .66rem var(--sans);letter-spacing:.09em;text-transform:uppercase;white-space:nowrap}
+.photo-note::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+
+/* ── Tool strip ─────────────────────────────────────── */
+.toolstrip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(252,250,245,.46)}
+.toolstrip .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px;padding-block:18px}
+.toolstrip span{font:800 .66rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+/* ── Sections ───────────────────────────────────────── */
+.section{padding:clamp(4.5rem,8.5vw,7.5rem) 0;border-top:1px solid var(--line)}
+.section-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:32px;margin-bottom:clamp(2.2rem,4.5vw,3.6rem)}
+.section-kicker{margin:0 0 14px;font:800 .7rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.section-head h2{margin:0;max-width:18ch;font:400 clamp(2.6rem,5.2vw,4.6rem)/1.01 var(--display);letter-spacing:-.03em}
+.section-head h2 em{font-style:italic;color:var(--accent)}
+.section-note{max-width:270px;margin:0 0 5px;font:600 .76rem/1.65 var(--sans);letter-spacing:.02em;color:var(--muted);text-align:right}
+.work-status{display:inline-flex;align-items:center;gap:7px;margin-bottom:9px;padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font:800 .62rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.work-status::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none}
+.section-intro{max-width:60ch;margin:-12px 0 30px;font-size:1rem;line-height:1.8;color:var(--muted)}
+
+/* ── Work ───────────────────────────────────────────── */
+.work-panel{position:relative;display:grid;grid-template-columns:minmax(0,1.04fr) minmax(320px,.96fr);align-items:center;gap:clamp(2rem,4.5vw,3.8rem);padding:clamp(1.5rem,3.8vw,3.2rem);overflow:hidden;border-radius:34px;background:var(--green);color:var(--cream);box-shadow:0 30px 70px -46px rgba(16,45,37,.9)}
+.work-panel::after{content:"";position:absolute;right:-150px;top:-220px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(180,81,46,.35),rgba(180,81,46,0) 68%);pointer-events:none}
+.work-copy{position:relative;z-index:1}
+.tag{display:inline-flex;align-items:center;padding:7px 12px;border:1px solid rgba(247,241,230,.22);border-radius:999px;font:800 .64rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:rgba(247,241,230,.76)}
+.work-copy h3{margin:20px 0 22px;font:400 clamp(2.8rem,4.7vw,4.6rem)/.96 var(--display);letter-spacing:-.03em}
+.work-copy p{max-width:48ch;margin:0 0 14px;color:rgba(247,241,230,.68);font-size:.97rem;line-height:1.75}
+.work-copy p strong{color:var(--cream);font-weight:700}
+.work-copy .actions{margin-top:26px}
+.demo{position:relative;z-index:1;align-self:center;padding:22px;border-radius:24px;background:var(--surface);color:var(--ink);box-shadow:0 28px 55px -30px rgba(0,0,0,.5)}
+.demo-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.demo-top strong{font:800 1rem var(--sans);letter-spacing:-.02em}
+.demo-lede{margin:0 0 14px;color:var(--muted);font-size:.8rem;line-height:1.6}
+.net{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:var(--bg);font:800 .68rem var(--sans);letter-spacing:.04em}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);flex:none}
+.demo.off .dot{background:var(--accent)}
+.entries{list-style:none;margin:0 0 16px;padding:0;min-height:8.8rem}
+.entries li{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:11px 0;border-bottom:1px dashed var(--line);font-size:.92rem}
+.entries .kcal{margin-left:3px;color:var(--muted);font:600 .8rem var(--sans);white-space:nowrap}
+.st{font:800 .68rem var(--sans);white-space:nowrap}
+.st.pending{color:var(--accent)}
+.st.synced{color:var(--green)}
+.demo-actions{display:flex;flex-wrap:wrap;gap:8px}
+.demo-actions .btn{min-height:40px;padding-inline:14px;font-size:.75rem}
+.note{margin:13px 0 0;color:var(--muted);font-size:.76rem;line-height:1.6}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.fact{padding:26px;border:1px solid var(--line);border-radius:22px;background:var(--surface)}
+.fact > span{font:800 .66rem var(--sans);letter-spacing:.12em;color:var(--accent)}
+.fact h3{margin:20px 0 7px;font:800 1rem var(--sans);letter-spacing:-.02em}
+.fact p{margin:0;color:var(--muted);font-size:.88rem;line-height:1.7}
+
+/* App screenshots */
+.showcase{margin-top:clamp(2.5rem,5vw,4.5rem);padding-top:clamp(2rem,4vw,3rem);border-top:1px solid var(--line)}
+.showcase-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:24px}
+.showcase-kicker{margin:0;font:800 .7rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.showcase-head h3{margin:10px 0 0;font:400 clamp(2rem,3.5vw,3.1rem)/1.02 var(--display);letter-spacing:-.03em}
+.showcase-head h3 em{font-style:italic;color:var(--accent)}
+.showcase-link{display:inline-flex;align-items:center;gap:8px;flex:none;padding-bottom:4px;border-bottom:1px solid var(--line);text-decoration:none;font:800 .74rem var(--sans);letter-spacing:.03em;color:var(--ink);transition:color .18s ease,border-color .18s ease}
+.showcase-link:hover{color:var(--accent);border-color:var(--accent)}
+.showcase-link svg{width:13px;height:13px}
+.app-rail{display:flex;gap:16px;overflow-x:auto;overscroll-behavior-x:contain;padding:2px 2px 14px;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
+.app-rail::-webkit-scrollbar{display:none}
+.app-shot{flex:0 0 clamp(200px,21vw,250px);margin:0;scroll-snap-align:start}
+.app-shot .phone{position:relative;padding:8px;border-radius:30px;background:#101A16;border:1px solid #2B3C35;box-shadow:0 24px 46px -30px rgba(21,37,31,.55);transition:transform .25s ease,box-shadow .25s ease}
+.app-shot:hover .phone{transform:translateY(-6px);box-shadow:0 30px 52px -28px rgba(21,37,31,.62)}
+.app-shot img{display:block;width:100%;height:auto;border-radius:22px;background:#0B0E18}
+.app-shot figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:12px 3px 0;font:700 .76rem var(--sans);letter-spacing:-.01em}
+.app-shot figcaption span{font:800 .62rem var(--sans);letter-spacing:.08em;color:var(--accent)}
+
+/* ── Experience ─────────────────────────────────────── */
+.timeline{list-style:none;margin:0;padding:0}
+.timeline li{display:grid;grid-template-columns:190px minmax(0,1fr);gap:clamp(24px,5vw,64px);padding:34px 0;border-top:1px solid var(--line)}
+.timeline li:last-child{border-bottom:1px solid var(--line)}
+.time{display:flex;flex-direction:column;gap:5px;padding-top:3px;font:800 .7rem var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.time .place{font-weight:600;letter-spacing:.02em;text-transform:none;color:var(--muted);font-size:.76rem}
+.role h3{margin:0;font:800 clamp(1.15rem,1.7vw,1.32rem)/1.35 var(--sans);letter-spacing:-.025em}
+.role h3 span{display:block;margin-top:4px;font:700 .84rem var(--sans);letter-spacing:.01em;color:var(--accent)}
+.role p{max-width:72ch;margin:14px 0 0;color:var(--muted);font-size:.95rem;line-height:1.8}
+.education{margin:30px 0 0;padding:22px 26px;border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--muted);font-size:.88rem;line-height:1.7}
+.education strong{color:var(--ink)}
+
+/* ── Approach ───────────────────────────────────────── */
+.approach-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.approach-card{display:flex;flex-direction:column;justify-content:space-between;min-height:208px;padding:25px;border:1px solid var(--line);border-radius:22px;background:transparent;transition:transform .2s ease,background-color .2s ease,border-color .2s ease}
+.approach-card:hover{transform:translateY(-4px);border-color:#bbb2a2;background:var(--surface)}
+.num{font:800 .66rem var(--sans);letter-spacing:.12em;color:var(--accent)}
+.approach-card h3{margin:28px 0 8px;font:800 1.02rem var(--sans);letter-spacing:-.02em}
+.approach-card p{margin:0;color:var(--muted);font-size:.89rem;line-height:1.72}
+
+/* ── Writing ────────────────────────────────────────── */
+.posts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.post{display:flex;flex-direction:column;justify-content:space-between;gap:34px;min-height:286px;padding:30px;border:1px solid var(--line);border-radius:26px;background:var(--surface);text-decoration:none;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.post:hover{transform:translateY(-4px);border-color:#bbb2a2;box-shadow:0 24px 48px -34px rgba(21,37,31,.4)}
+.post-meta{font:800 .66rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.post h3{margin:13px 0 12px;font:400 clamp(1.7rem,2.7vw,2.35rem)/1.04 var(--display);letter-spacing:-.025em}
+.post p{max-width:47ch;margin:0;color:var(--muted);font-size:.9rem;line-height:1.72}
+.post-link{display:inline-flex;align-items:center;gap:8px;font:800 .74rem var(--sans);letter-spacing:.02em;color:var(--ink)}
+.post:hover .post-link{color:var(--accent)}
+.post-link svg{width:14px;height:14px}
+
+/* ── Footer ─────────────────────────────────────────── */
+.site-footer{margin-top:clamp(1rem,3vw,2rem);padding:clamp(4rem,8vw,7rem) 0 26px;border-radius:48px 48px 0 0;background:var(--green);color:var(--cream)}
+.footer-kicker{margin:0;font:800 .7rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#E0A080}
+.site-footer h2{max-width:13ch;margin:18px 0 0;font:400 clamp(3.2rem,7vw,6.4rem)/.93 var(--display);letter-spacing:-.035em;color:var(--cream)}
+.site-footer h2 em{font-style:italic;color:#E3A584}
+.footer-copy{max-width:48ch;margin:24px 0 0;color:rgba(247,241,230,.62);font-size:.96rem;line-height:1.78}
+.contact-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);align-items:end;gap:clamp(2rem,6vw,5.5rem)}
+.contact-links{display:grid}
+.contact-links a{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:18px 0;border-bottom:1px solid rgba(247,241,230,.16);text-decoration:none;font:700 .92rem var(--sans);color:var(--cream);transition:color .18s ease,padding-left .18s ease}
+.contact-links a:first-child{border-top:1px solid rgba(247,241,230,.16)}
+.contact-links a:hover{color:#E3A584;padding-left:8px}
+.contact-links a span{color:rgba(247,241,230,.62);font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+.footer-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 28px;margin-top:clamp(3rem,6vw,5rem);padding-top:24px;border-top:1px solid rgba(247,241,230,.16);font:600 .75rem var(--sans);color:rgba(247,241,230,.62)}
+.footer-bottom a{color:rgba(247,241,230,.72);text-decoration:none;transition:color .18s ease}
+.footer-bottom a:hover{color:var(--cream)}
+
+/* ── Responsive ─────────────────────────────────────── */
+@media (max-width:980px){
+  .hero-copy{max-width:680px}
+  .hero h1{font-size:clamp(3rem,6.2vw,4.8rem)}
+  .hero-stats div{min-width:0;flex:1 1 0;padding-right:14px;margin-right:14px}
+  .section-head{grid-template-columns:1fr;gap:14px}
+  .section-note{max-width:58ch;text-align:left}
+  .work-panel{grid-template-columns:1fr}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fact:last-child{grid-column:1/-1}
+  .approach-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .contact-grid{grid-template-columns:1fr;align-items:start}
 }
-:root[data-theme="dark"]{
-  --bg:#0F1B1F; --surface:#172830; --ink:#E6EEEB; --muted:#9FB1B3; --line:#2B4047;
-  --accent:#4FD1B5; --accent-ink:#0F1B1F; --warn:#F2B84B; color-scheme:dark;
-}
-*,*::before,*::after{box-sizing:inherit}
-html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.7 var(--body)}
-a{color:var(--accent);text-underline-offset:.2em}
-a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
-.wrap{max-width:960px;margin:0 auto;padding:0 1.25rem}
-h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0}
-h2{font-size:clamp(1.6rem,4vw,2.1rem);font-weight:800;letter-spacing:-.02em;margin-bottom:1rem}
-section{padding:3.5rem 0;border-top:1px solid var(--line)}
-p{margin:0 0 1rem;max-width:62ch}
-.muted{color:var(--muted)}
-
-/* nav */
-header .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:1.25rem;padding-bottom:1.25rem;gap:1rem;flex-wrap:wrap}
-.logo{font:800 1.05rem var(--display);color:var(--ink);text-decoration:none}
-nav{display:flex;gap:1.25rem;font:600 .95rem var(--display)}
-nav a{color:var(--muted);text-decoration:none}
-nav a:hover{color:var(--ink)}
-
-/* hero */
-.hero{display:grid;grid-template-columns:1.15fr 1fr;gap:2.5rem;align-items:center;padding:3rem 0 4rem}
-.hero h1{font-size:clamp(2.6rem,8vw,4.6rem);font-weight:800;letter-spacing:-.035em}
-.hero .role{font:600 1.15rem var(--display);margin:1.1rem 0 .8rem}
-.hero-side{display:grid;gap:1rem;min-width:0}
-.btns{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.4rem}
-.btn{font:600 .98rem var(--display);padding:.7rem 1.15rem;border-radius:999px;text-decoration:none;border:2px solid var(--accent);cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:.4rem}
-.btn svg{width:1.05em;height:1.05em;flex:none}
-.btn.primary{background:var(--accent);color:var(--accent-ink)}
-.btn.ghost{background:transparent;color:var(--accent)}
-
-/* portrait */
-.portrait-card{margin:0;background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:.75rem}
-.portrait-card img{display:block;width:100%;height:clamp(190px,26vw,240px);object-fit:cover;object-position:50% 42%;border-radius:12px;background:var(--bg)}
-.portrait-card figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:.75rem;padding:.85rem .35rem .15rem;font:800 .98rem var(--display);flex-wrap:wrap}
-.portrait-card figcaption span{font-weight:600;color:var(--muted);font-size:.9rem}
-
-/* sync demo: the one memorable element */
-.demo{background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:1.1rem}
-.demo-top{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.9rem}
-.demo-top strong{font:800 1rem var(--display)}
-.net{display:inline-flex;align-items:center;gap:.5rem;font:600 .85rem var(--display);padding:.35rem .7rem;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
-.dot{width:.6rem;height:.6rem;border-radius:50%;background:var(--accent)}
-.demo.off .dot{background:var(--warn)}
-.entries{list-style:none;margin:0 0 1rem;padding:0;min-height:11.5rem}
-.entries li{display:flex;justify-content:space-between;gap:.75rem;align-items:baseline;padding:.6rem 0;border-bottom:1px dashed var(--line);font-size:.98rem}
-.entries .kcal{font:600 .9rem var(--display);color:var(--muted);white-space:nowrap}
-.st{font:600 .8rem var(--display);white-space:nowrap}
-.st.pending{color:var(--warn)}
-.st.synced{color:var(--accent)}
-.demo-actions{display:flex;gap:.6rem;flex-wrap:wrap}
-.demo-actions .btn{padding:.5rem .95rem;font-size:.9rem}
-.note{font-size:.85rem;color:var(--muted);margin:.8rem 0 0}
-
-/* project */
-.feature{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
-.feature h3{font-size:1.6rem;font-weight:800;margin-bottom:.6rem}
-.facts{margin:0;display:grid;gap:1rem}
-.facts div{border-left:3px solid var(--accent);padding-left:1rem}
-.facts dt{font:800 1rem var(--display);margin-bottom:.15rem}
-.facts dd{margin:0;color:var(--muted);font-size:.98rem}
-
-/* experience */
-.roles{list-style:none;margin:0;padding:0 0 0 1.25rem;border-left:2px solid var(--line)}
-.roles li{position:relative;padding:0 0 1.75rem}
-.roles li::before{content:"";position:absolute;left:calc(-1.25rem - 6px);top:.5rem;width:10px;height:10px;border-radius:50%;background:var(--accent)}
-.roles h3{font-size:1.2rem;font-weight:800}
-.when{font:600 .9rem var(--display);color:var(--muted);margin:.2rem 0 .5rem}
-.roles p{margin:0 0 .5rem;font-size:1rem}
-.edu{margin-top:.5rem;color:var(--muted)}
-
-/* stack */
-.stack{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1.5rem 2rem;margin:0}
-.stack dt{font:800 1rem var(--display);margin-bottom:.2rem}
-.stack dd{margin:0;color:var(--muted);font-size:.98rem}
-
-/* writing */
-.posts{list-style:none;margin:0;padding:0}
-.posts li{padding:1rem 0;border-bottom:1px solid var(--line)}
-.posts a{font:800 1.2rem var(--display);text-decoration:none}
-.posts a:hover{text-decoration:underline}
-.posts p{margin:.3rem 0 0;color:var(--muted);font-size:.98rem}
-
-footer{padding:2.5rem 0 3rem;border-top:1px solid var(--line)}
-.links{display:flex;gap:1.25rem;flex-wrap:wrap;font:600 1rem var(--display);margin-top:1rem}
-.small{font-size:.88rem;color:var(--muted);margin-top:1.5rem}
-
 @media (max-width:760px){
-  .hero,.feature{grid-template-columns:1fr}
-  .hero{padding-top:1.5rem}
+  .wrap{width:min(100% - 36px,1180px)}
+  .nav{display:none}
+  .site-header .wrap{min-height:70px}
+  .hero{padding-top:3.2rem}
+  .hero-grid{grid-template-columns:1fr;gap:48px}
+  .hero-visual{justify-self:center;max-width:440px}
+  .hero-stats div{min-width:0;flex:1 1 120px;padding-right:18px;margin-right:18px}
+  .hero-stats strong{font-size:1.6rem}
+  .facts,.posts{grid-template-columns:1fr}
+  .showcase-head{flex-direction:column;align-items:flex-start;gap:14px}
+  .timeline li{grid-template-columns:1fr;gap:10px;padding:28px 0}
+  .time{flex-direction:row;flex-wrap:wrap;gap:6px 8px}
+  .site-footer{border-radius:32px 32px 0 0}
+  .photo-note{left:8px;bottom:64px}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:520px){
+  .brand-text span{display:none}
+  .brand-text strong{font-size:.88rem}
+  .hero h1{font-size:clamp(3rem,13vw,4.2rem)}
+  .hero-stats{gap:18px 0}
+  .hero-stats div{flex:1 1 100%;padding:0 0 14px;margin:0 0 14px;border-right:0;border-bottom:1px solid var(--line)}
+  .hero-stats div:last-child{padding-bottom:0;margin-bottom:0;border-bottom:0}
+  .portrait{border-radius:160px 160px 24px 24px}
+  .portrait img{border-radius:152px 152px 17px 17px}
+  .photo-note{display:none}
+  .approach-grid{grid-template-columns:1fr}
+  .work-panel{padding:18px;border-radius:26px}
+  .work-copy h3{font-size:2.8rem}
+  .demo{padding:17px}
+  .post{padding:24px;min-height:0}
+  .footer-bottom{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
 </style>
 </head>
 <body>
-<header>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
   <div class="wrap">
-    <a class="logo" href="#top">Al-Momin Mostafa</a>
-    <nav aria-label="Sections">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">AM</span>
+      <span class="brand-text">
+        <strong>Al-Momin Mostafa</strong>
+        <span>Flutter engineer</span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Sections">
       <a href="#work">Work</a>
       <a href="#experience">Experience</a>
-      <a href="#how">How I build</a>
+      <a href="#how">Approach</a>
       <a href="#writing">Writing</a>
-      <a href="#contact">Contact</a>
     </nav>
+
+    <a class="btn btn-dark btn-small" href="Flutter_Engineer_Resume_Al-Momin_Mostafa.pdf" download="Al-Momin_Mostafa_Resume.pdf">
+      Résumé
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+    </a>
   </div>
 </header>
 
-<main id="top">
-  <div class="wrap">
-    <div class="hero">
-      <div>
-        <h1>Apps that keep working when the signal doesn’t.</h1>
-        <p class="role">I’m Al-Momin Mostafa, a Flutter engineer building offline-first apps.</p>
-        <p class="muted">I’ve been writing code since 2014, when I was 14, and I’ve worked professionally on mobile apps for more than four years. Today I’m the founder and lead engineer at Thryvo, where I build Thryvo Cal, a free calorie tracker, and I’m learning to write a sync engine for it.</p>
-        <div class="btns">
-          <a class="btn primary" href="https://thryvo.org/thryvo_cal">See Thryvo Cal</a>
-          <a class="btn ghost" href="Flutter_Engineer_Resume_Al-Momin_Mostafa.pdf" download="Al-Momin_Mostafa_Resume.pdf">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Flutter engineer · Dhaka, Bangladesh</p>
+        <h1>Apps that keep working when the <em>signal</em> doesn’t.</h1>
+        <p class="hero-lede">I’m <strong>Al-Momin Mostafa</strong>, a Flutter engineer building offline-first apps. I’ve been writing code since 2014, when I was 14, and I’ve worked professionally on mobile apps for more than four years. Today I’m the founder and lead engineer at Thryvo, where I build Thryvo Cal, a free calorie tracker, and I’m learning to write a sync engine for it.</p>
+
+        <div class="actions">
+          <a class="btn btn-dark" href="Flutter_Engineer_Resume_Al-Momin_Mostafa.pdf" download="Al-Momin_Mostafa_Resume.pdf">
             Download résumé
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
           </a>
-          <a class="btn ghost" href="#contact">Get in touch</a>
+          <a class="btn btn-line" href="#work">
+            Explore my work
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </a>
+        </div>
+
+        <div class="hero-stats" aria-label="Career highlights">
+          <div><strong>4+</strong><span>years in mobile</span></div>
+          <div><strong>15k</strong><span>active users scaled</span></div>
+          <div><strong>27.3%</strong><span>test coverage, from 0</span></div>
         </div>
       </div>
 
-      <div class="hero-side">
-        <figure class="portrait-card">
-          <img src="profile.jpg" alt="Al-Momin Mostafa" width="675" height="900">
-          <figcaption>Al-Momin Mostafa <span>Flutter engineer · Dhaka</span></figcaption>
+      <div class="hero-visual">
+        <figure class="portrait">
+          <img src="profile.jpg" alt="Al-Momin Mostafa" width="540" height="720">
+          <figcaption>
+            <span>Al-Momin Mostafa</span>
+            <span>Founder, Thryvo</span>
+          </figcaption>
         </figure>
-
-        <div class="demo" id="demo" aria-labelledby="demo-title">
-          <div class="demo-top">
-            <strong id="demo-title">Try the idea</strong>
-            <span class="net" aria-live="polite"><span class="dot"></span><span id="netlabel">Online</span></span>
-          </div>
-          <ul class="entries" id="entries"></ul>
-          <div class="demo-actions">
-            <button class="btn primary" id="log" type="button">Log a meal</button>
-            <button class="btn ghost" id="toggle" type="button" aria-pressed="false">Go offline</button>
-          </div>
-          <p class="note">A small demo. Meals logged offline are saved on the device first, then sync when you’re back online.</p>
-        </div>
+        <div class="photo-note">Building Thryvo Cal</div>
       </div>
+    </div>
+  </section>
+
+  <div class="toolstrip" aria-label="Tools and technologies">
+    <div class="wrap">
+      <span>Flutter</span>
+      <span>Dart</span>
+      <span>Supabase</span>
+      <span>PostgreSQL</span>
+      <span>TensorFlow Lite</span>
+      <span>GitHub Actions</span>
     </div>
   </div>
 
-  <section id="work">
+  <section class="section" id="work">
     <div class="wrap">
-      <h2>Thryvo Cal</h2>
-      <div class="feature">
+      <div class="section-head">
         <div>
-          <h3>Snap a meal, know what’s in it.</h3>
-          <p>A calorie and macro tracker that identifies food from a photo. It’s free, has no ads or paywalls, and it was built because I was frustrated by trackers that lock basic features behind a subscription.</p>
-          <p>It recognizes home-cooked Bengali and Desi dishes like dal, curries and shak, which most trackers handle poorly. It’s in closed testing on Google Play.</p>
-          <div class="btns">
-            <a class="btn primary" href="https://thryvo.org/thryvo_cal">Join the test</a>
-            <a class="btn ghost" href="https://github.com/momin-mostafa/thryvo_cal">View on GitHub</a>
+          <p class="section-kicker">01 / Selected work</p>
+          <h2>Thryvo Cal: a calorie tracker built to work <em>offline.</em></h2>
+        </div>
+        <p class="section-note"><span class="work-status">In closed testing on Google Play</span><br>Flutter · Supabase · TensorFlow Lite</p>
+      </div>
+
+      <div class="work-panel">
+        <div class="work-copy">
+          <span class="tag">Founder &amp; lead engineer</span>
+          <h3>Snap a meal. Know what’s in it.</h3>
+          <p><strong>A calorie and macro tracker that identifies food from a photo.</strong> It’s free, has no ads or paywalls, and was built because basic tracking shouldn’t sit behind a subscription.</p>
+          <p>It recognizes home-cooked Bengali and Desi dishes like dal, curries and shak—the meals most trackers handle poorly.</p>
+          <div class="actions">
+            <a class="btn btn-rust" href="https://thryvo.org/thryvo_cal">Join the test</a>
+            <a class="btn btn-light-line" href="https://github.com/momin-mostafa/thryvo_cal">View on GitHub</a>
           </div>
         </div>
-        <dl class="facts">
-          <div><dt>Offline-first</dt><dd>The home screen and nutrition data load without a connection, so logging a meal never waits on the network.</dd></div>
-          <div><dt>Private by design</dt><dd>Food classification runs on the device with TensorFlow Lite (LiteRT). Meal photos and health metrics stay private, and the data is never sold.</dd></div>
-          <div><dt>Built to stay free</dt><dd>On-device AI and offline-first keep running costs low enough to keep the app free.</dd></div>
-        </dl>
+
+        <div class="demo" id="demo" aria-labelledby="demo-title">
+          <div class="demo-top">
+            <strong id="demo-title">Offline-first, in miniature</strong>
+            <span class="net" aria-live="polite"><span class="dot"></span><span id="netlabel">Online</span></span>
+          </div>
+          <p class="demo-lede">Log a meal, then go offline. It stays on the device until the connection returns.</p>
+          <ul class="entries" id="entries"></ul>
+          <div class="demo-actions">
+            <button class="btn btn-dark" id="log" type="button">Log a meal</button>
+            <button class="btn btn-line" id="toggle" type="button" aria-pressed="false">Go offline</button>
+          </div>
+          <p class="note">A small simulation of the real sync flow—not the production app.</p>
+        </div>
+      </div>
+
+      <div class="facts">
+        <article class="fact">
+          <span>01</span>
+          <h3>Works without a connection</h3>
+          <p>The home screen and nutrition data load offline, so logging a meal never waits on the network.</p>
+        </article>
+        <article class="fact">
+          <span>02</span>
+          <h3>Photos stay on-device</h3>
+          <p>Food classification runs locally with TensorFlow Lite (LiteRT). Meal photos and health metrics are not sent to a server or sold.</p>
+        </article>
+        <article class="fact">
+          <span>03</span>
+          <h3>Free by architecture</h3>
+          <p>On-device inference and offline-first keep running costs low enough to avoid subscriptions and ads.</p>
+        </article>
+      </div>
+
+      <div class="showcase">
+        <div class="showcase-head">
+          <div>
+            <p class="showcase-kicker">Inside the app</p>
+            <h3>A look inside <em>Thryvo Cal.</em></h3>
+          </div>
+          <a class="showcase-link" href="https://thryvo.org/thryvo_cal">
+            View the product page
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
+        </div>
+
+        <div class="app-rail" tabindex="0" aria-label="Thryvo Cal app screenshots">
+          <figure class="app-shot">
+            <div class="phone"><img src="assets/img/thryvo-cal/app-shot-1.jpg" alt="Thryvo Cal AI food scanner screen" width="674" height="1200" loading="lazy"></div>
+            <figcaption><span>01</span> AI Food Scanner</figcaption>
+          </figure>
+          <figure class="app-shot">
+            <div class="phone"><img src="assets/img/thryvo-cal/app-home.jpg" alt="Thryvo Cal energy dashboard screen" width="674" height="1200" loading="lazy"></div>
+            <figcaption><span>02</span> Energy Dashboard</figcaption>
+          </figure>
+          <figure class="app-shot">
+            <div class="phone"><img src="assets/img/thryvo-cal/app-shot-3.jpg" alt="Thryvo Cal portion and plate sizer screen" width="674" height="1200" loading="lazy"></div>
+            <figcaption><span>03</span> Portion &amp; Plate Sizer</figcaption>
+          </figure>
+          <figure class="app-shot">
+            <div class="phone"><img src="assets/img/thryvo-cal/app-goals.jpg" alt="Thryvo Cal food library screen" width="674" height="1200" loading="lazy"></div>
+            <figcaption><span>04</span> Desi &amp; Global Foods</figcaption>
+          </figure>
+          <figure class="app-shot">
+            <div class="phone"><img src="assets/img/thryvo-cal/app-log.jpg" alt="Thryvo Cal meal timeline screen" width="674" height="1200" loading="lazy"></div>
+            <figcaption><span>05</span> Meal Timeline</figcaption>
+          </figure>
+          <figure class="app-shot">
+            <div class="phone"><img src="assets/img/thryvo-cal/app-macros.jpg" alt="Thryvo Cal weekly trends screen" width="674" height="1200" loading="lazy"></div>
+            <figcaption><span>06</span> Weekly Trends</figcaption>
+          </figure>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="experience">
+  <section class="section" id="experience">
     <div class="wrap">
-      <h2>Experience</h2>
-      <ol class="roles">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">02 / Experience</p>
+          <h2>A record of shipping things that <em>last.</em></h2>
+        </div>
+        <p class="section-note">Roles across product, health tech, fintech and agency work.</p>
+      </div>
+
+      <ol class="timeline">
         <li>
-          <h3>Founder and lead engineer, Thryvo</h3>
-          <div class="when">Aug 2026 to present</div>
-          <p>Took Thryvo Cal from idea to closed testing on Google Play on my own: product, Flutter app, Supabase backend, Play Console release, and privacy and data deletion compliance. I also shipped a free macro calculator (BMR, TDEE and macros) and the product site.</p>
+          <div class="time">
+            <time datetime="2026-08">Aug 2026 — Present</time>
+          </div>
+          <div class="role">
+            <h3>Founder and lead engineer <span>Thryvo</span></h3>
+            <p>Took Thryvo Cal from idea to closed testing on Google Play on my own: product, Flutter app, Supabase backend, Play Console release, and privacy and data deletion compliance. I also shipped a free macro calculator (BMR, TDEE and macros) and the product site.</p>
+          </div>
         </li>
         <li>
-          <h3>Senior software engineer, Semmel Health</h3>
-          <div class="when">Jan to Jul 2026 · Malaysia, remote</div>
-          <p>The sole engineer on a health tech app that helps audit hospitals, taken from idea to prototype with Flutter, Dart, TypeScript, Supabase and PostgreSQL. I designed it to reduce the mental load of detecting hospital-associated infections, and iterated six times as the business logic changed.</p>
+          <div class="time">
+            <time datetime="2026-01">Jan — Jul 2026</time>
+            <span class="place">Malaysia, remote</span>
+          </div>
+          <div class="role">
+            <h3>Senior software engineer <span>Semmel Health</span></h3>
+            <p>The sole engineer on a health tech app that helps audit hospitals, taken from idea to prototype with Flutter, Dart, TypeScript, Supabase and PostgreSQL. I designed it to reduce the mental load of detecting hospital-associated infections, and iterated six times as the business logic changed.</p>
+          </div>
         </li>
         <li>
-          <h3>Software engineer II, biniyog.io</h3>
-          <div class="when">Sep 2023 to Dec 2025 · Dhaka</div>
-          <p>Worked on the Android and iOS consumer apps as they grew from 1k to 15k active users, with engagement up 29% and conversion up 18%. As the solo mobile engineer I shipped two major releases, raised performance from 58 to 120+ FPS, grew test coverage from 0% to 27.3% with test-driven development, and automated testing and deployment with GitHub Actions.</p>
+          <div class="time">
+            <time datetime="2023-09">Sep 2023 — Dec 2025</time>
+            <span class="place">Dhaka</span>
+          </div>
+          <div class="role">
+            <h3>Software engineer II <span>biniyog.io</span></h3>
+            <p>Worked on the Android and iOS consumer apps as they grew from 1k to 15k active users, with engagement up 29% and conversion up 18%. As the solo mobile engineer I shipped two major releases, raised performance from 58 to 120+ FPS, grew test coverage from 0% to 27.3% with test-driven development, and automated testing and deployment with GitHub Actions.</p>
+          </div>
         </li>
         <li>
-          <h3>Mobile application specialist, Parallaxlogic Infotech</h3>
-          <div class="when">Mar 2022 to Oct 2023 · Dhaka</div>
-          <p>Built hotel booking, social media and multivendor e-commerce apps. I delivered offline-first features with the repository pattern and local databases (Hive, SQLite and Isar), where my interest in offline-first began.</p>
+          <div class="time">
+            <time datetime="2022-03">Mar 2022 — Oct 2023</time>
+            <span class="place">Dhaka</span>
+          </div>
+          <div class="role">
+            <h3>Mobile application specialist <span>Parallaxlogic Infotech</span></h3>
+            <p>Built hotel booking, social media and multivendor e-commerce apps. I delivered offline-first features with the repository pattern and local databases (Hive, SQLite and Isar), where my interest in offline-first began.</p>
+          </div>
         </li>
       </ol>
-      <p class="edu">BSc in Computer Science and IT, Shanto-Mariam University of Creative Technology, 2023. CGPA 3.88 out of 4. ACM ICPC regional participant.</p>
+
+      <p class="education"><strong>BSc in Computer Science and IT</strong> · Shanto-Mariam University of Creative Technology, 2023. CGPA 3.88 out of 4. ACM ICPC regional participant.</p>
     </div>
   </section>
 
-  <section id="how">
+  <section class="section" id="how">
     <div class="wrap">
-      <h2>How I build</h2>
-      <p>I use small, focused pull requests and keep features in their own folders. I choose the simplest structure that stays testable, and I add complexity only when the app needs it.</p>
-      <dl class="stack">
-        <div><dt>Architecture</dt><dd>Feature-first Clean MVVM with an offline-first repository.</dd></div>
-        <div><dt>State</dt><dd>ChangeNotifier and Provider.</dd></div>
-        <div><dt>Storage</dt><dd>SQLite on the device, with a Supabase backend.</dd></div>
-        <div><dt>Quality</dt><dd>Unit tests with mocked repositories, run in plain Dart.</dd></div>
-        <div><dt>On-device ML</dt><dd>TensorFlow Lite (LiteRT) for image classification.</dd></div>
-        <div><dt>Delivery</dt><dd>GitHub Actions CI/CD, gradual rollouts and feature flags.</dd></div>
-      </dl>
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">03 / Approach</p>
+          <h2>Small pieces, <em>carefully joined.</em></h2>
+        </div>
+        <p class="section-note">Simple structure. Testable features. Complexity only when the app earns it.</p>
+      </div>
+
+      <p class="section-intro">I use small, focused pull requests and keep features in their own folders. I choose the simplest structure that stays testable, and I add complexity only when the app needs it.</p>
+
+      <div class="approach-grid">
+        <article class="approach-card">
+          <span class="num">01</span>
+          <div>
+            <h3>Architecture</h3>
+            <p>Feature-first Clean MVVM with an offline-first repository.</p>
+          </div>
+        </article>
+        <article class="approach-card">
+          <span class="num">02</span>
+          <div>
+            <h3>State</h3>
+            <p>ChangeNotifier and Provider, kept close to the feature that owns them.</p>
+          </div>
+        </article>
+        <article class="approach-card">
+          <span class="num">03</span>
+          <div>
+            <h3>Storage</h3>
+            <p>SQLite on the device, with a Supabase backend.</p>
+          </div>
+        </article>
+        <article class="approach-card">
+          <span class="num">04</span>
+          <div>
+            <h3>Quality</h3>
+            <p>Unit tests with mocked repositories, run in plain Dart.</p>
+          </div>
+        </article>
+        <article class="approach-card">
+          <span class="num">05</span>
+          <div>
+            <h3>On-device ML</h3>
+            <p>TensorFlow Lite (LiteRT) for image classification, without sending photos to a server.</p>
+          </div>
+        </article>
+        <article class="approach-card">
+          <span class="num">06</span>
+          <div>
+            <h3>Delivery</h3>
+            <p>GitHub Actions CI/CD, gradual rollouts and feature flags.</p>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
-  <section id="writing">
+  <section class="section" id="writing">
     <div class="wrap">
-      <h2>Writing</h2>
-      <ul class="posts">
-        <li>
-          <a href="https://thryvo.org/architectural_comparisons.html">Architectural comparison guide</a>
-          <p>How the architecture behind Thryvo Cal compares with BLoC, Redux and traditional Clean Architecture, and why I chose it.</p>
-        </li>
-        <li>
-          <a href="https://thryvo.org/thryvo-blog">The Thryvo blog</a>
-          <p>Posts about building Thryvo Cal and the journey so far.</p>
-        </li>
-      </ul>
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">04 / Writing</p>
+          <h2>Notes from the <em>workbench.</em></h2>
+        </div>
+        <p class="section-note">Architecture, trade-offs, and the long road to a sync engine.</p>
+      </div>
+
+      <div class="posts">
+        <a class="post" href="https://thryvo.org/architectural_comparisons.html">
+          <div>
+            <span class="post-meta">Guide · Architecture</span>
+            <h3>Architectural comparison guide</h3>
+            <p>How the architecture behind Thryvo Cal compares with BLoC, Redux and traditional Clean Architecture, and why I chose it.</p>
+          </div>
+          <span class="post-link">Read the guide <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+        </a>
+        <a class="post" href="https://thryvo.org/thryvo-blog">
+          <div>
+            <span class="post-meta">Journal · Building in public</span>
+            <h3>The Thryvo blog</h3>
+            <p>Posts about building Thryvo Cal and the journey so far.</p>
+          </div>
+          <span class="post-link">Visit the blog <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+        </a>
+      </div>
     </div>
   </section>
 </main>
 
-<footer id="contact">
+<footer class="site-footer" id="contact">
   <div class="wrap">
-    <h2>Let’s talk</h2>
-    <p>I’m happy to hear from testers, other developers, and anyone working on offline-first apps.</p>
-    <div class="links">
-      <a href="mailto:mominmostafa.g@outlook.com">Email</a>
-      <a href="https://www.linkedin.com/in/al-momin-mostafa/">LinkedIn</a>
-      <a href="https://github.com/momin-mostafa">GitHub</a>
-      <a href="https://x.com/thryvofficial">X</a>
-      <a href="Flutter_Engineer_Resume_Al-Momin_Mostafa.pdf" download="Al-Momin_Mostafa_Resume.pdf">Résumé (PDF)</a>
+    <div class="contact-grid">
+      <div>
+        <p class="footer-kicker">Contact</p>
+        <h2>Let’s build something that works <em>offline.</em></h2>
+        <p class="footer-copy">I’m happy to hear from testers, other developers, and anyone working on offline-first apps.</p>
+      </div>
+
+      <div class="contact-links">
+        <a href="mailto:mominmostafa.g@outlook.com">Email <span>Say hello</span></a>
+        <a href="https://www.linkedin.com/in/al-momin-mostafa/">LinkedIn <span>Connect</span></a>
+        <a href="https://github.com/momin-mostafa">GitHub <span>See code</span></a>
+        <a href="https://x.com/thryvofficial">X <span>Follow</span></a>
+        <a href="Flutter_Engineer_Resume_Al-Momin_Mostafa.pdf" download="Al-Momin_Mostafa_Resume.pdf">Résumé <span>PDF</span></a>
+      </div>
     </div>
-    <p class="small">Based in Dhaka, Bangladesh · © 2026 Al-Momin Mostafa</p>
+
+    <div class="footer-bottom">
+      <span>Based in Dhaka, Bangladesh</span>
+      <span>© 2026 Al-Momin Mostafa</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
   </div>
 </footer>
 

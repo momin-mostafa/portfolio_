@@ -13,6 +13,7 @@
   if(stored==="light"||stored==="dark") root.setAttribute("data-theme",stored);
   var dark=stored==="dark"||(stored!=="light"&&window.matchMedia("(prefers-color-scheme: dark)").matches);
   root.setAttribute("data-mode",dark?"dark":"light");
+  if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window){ root.classList.add("motion-ready"); }
 })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -283,6 +284,26 @@ p{text-wrap:pretty}
 .footer-bottom a{color:rgba(var(--cream-rgb),.72);text-decoration:none;transition:color .18s ease}
 .footer-bottom a:hover{color:var(--cream)}
 
+/* ── Motion ─────────────────────────────────────────── */
+body{transition:background-color .35s ease,color .35s ease}
+.site-header,.toolstrip{transition:background-color .35s ease,border-color .35s ease}
+.hero-visual{transform:translate3d(0,var(--parallax,0),0);will-change:transform}
+.work-panel::after{animation:glow-drift 22s ease-in-out infinite alternate}
+@keyframes glow-drift{
+  from{transform:translate3d(0,0,0) scale(1)}
+  to{transform:translate3d(-34px,26px,0) scale(1.06)}
+}
+.nav a{position:relative}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:1px;background:var(--accent-text);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+.nav a:hover::after{transform:scaleX(1)}
+.theme-toggle svg{transition:transform .3s ease}
+.theme-toggle:hover svg{transform:rotate(12deg)}
+.showcase-link svg,.post-link svg{transition:transform .22s ease}
+.showcase-link:hover svg{transform:translate(2px,-2px)}
+.post:hover .post-link svg{transform:translateX(3px)}
+html.motion-ready [data-reveal]{opacity:0;translate:0 24px;transition:opacity .85s cubic-bezier(.16,1,.3,1),translate .85s cubic-bezier(.16,1,.3,1);transition-delay:var(--d,0ms)}
+html.motion-ready [data-reveal].is-in{opacity:1;translate:0 0}
+
 /* ── Responsive ─────────────────────────────────────── */
 @media (max-width:980px){
   .hero-copy{max-width:680px}
@@ -332,6 +353,8 @@ p{text-wrap:pretty}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
+  html.motion-ready [data-reveal]{opacity:1;translate:none}
+  .hero-visual{transform:none}
 }
 </style>
 </head>
@@ -372,11 +395,11 @@ p{text-wrap:pretty}
   <section class="hero" id="top">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow">Flutter engineer · Dhaka, Bangladesh</p>
-        <h1>Apps that keep working when the <em>signal</em> doesn’t.</h1>
-        <p class="hero-lede">I’m <strong>Al-Momin Mostafa</strong>, a Flutter engineer building offline-first apps. I’ve been writing code since 2014, when I was 14, and I’ve worked professionally on mobile apps for more than four years. Currently working on Thryvo Cal as founding engineer.</p>
+        <p class="eyebrow" data-reveal>Flutter engineer · Dhaka, Bangladesh</p>
+        <h1 data-reveal>Apps that keep working when the <em>signal</em> doesn’t.</h1>
+        <p class="hero-lede" data-reveal>I’m <strong>Al-Momin Mostafa</strong>, a Flutter engineer building offline-first apps. I’ve been writing code since 2014, when I was 14, and I’ve worked professionally on mobile apps for more than four years. Currently working on Thryvo Cal as founding engineer.</p>
 
-        <div class="actions">
+        <div class="actions" data-reveal>
           <a class="btn btn-dark" href="Flutter_Engineer_Resume_Al-Momin_Mostafa.pdf" download="Al-Momin_Mostafa_Resume.pdf">
             Download résumé
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
@@ -387,7 +410,7 @@ p{text-wrap:pretty}
           </a>
         </div>
 
-        <div class="hero-stats" aria-label="Career highlights">
+        <div class="hero-stats" aria-label="Career highlights" data-reveal>
           <div><strong>4+</strong><span>years in mobile</span></div>
           <div><strong>15k</strong><span>active users scaled</span></div>
           <div><strong>27.3%</strong><span>test coverage, from 0</span></div>
@@ -395,19 +418,19 @@ p{text-wrap:pretty}
       </div>
 
       <div class="hero-visual">
-        <figure class="portrait">
+        <figure class="portrait" data-reveal>
           <img src="profile.jpg" alt="Al-Momin Mostafa" width="540" height="720">
           <figcaption>
             <span>Al-Momin Mostafa</span>
             <span>Founder, Thryvo</span>
           </figcaption>
         </figure>
-        <div class="photo-note">Building Thryvo Cal</div>
+        <div class="photo-note" data-reveal>Building Thryvo Cal</div>
       </div>
     </div>
   </section>
 
-  <div class="toolstrip" aria-label="Tools and technologies">
+  <div class="toolstrip" aria-label="Tools and technologies" data-reveal>
     <div class="wrap">
       <span>Flutter</span>
       <span>Dart</span>
@@ -421,14 +444,14 @@ p{text-wrap:pretty}
   <section class="section" id="work">
     <div class="wrap">
       <div class="section-head">
-        <div>
+        <div data-reveal>
           <p class="section-kicker">01 / Selected work</p>
           <h2>Thryvo Cal: a calorie tracker built to work <em>offline.</em></h2>
         </div>
-        <p class="section-note"><span class="work-status">In closed testing on Google Play</span><br>Flutter · Supabase · TensorFlow Lite</p>
+        <p class="section-note" data-reveal><span class="work-status">In closed testing on Google Play</span><br>Flutter · Supabase · TensorFlow Lite</p>
       </div>
 
-      <div class="work-panel">
+      <div class="work-panel" data-reveal>
         <div class="work-copy">
           <span class="tag">Founder &amp; lead engineer</span>
           <h3>Snap a meal. Know what’s in it.</h3>
@@ -456,17 +479,17 @@ p{text-wrap:pretty}
       </div>
 
       <div class="facts">
-        <article class="fact">
+        <article class="fact" data-reveal>
           <span>01</span>
           <h3>Works without a connection</h3>
           <p>The home screen and nutrition data load offline, so logging a meal never waits on the network.</p>
         </article>
-        <article class="fact">
+        <article class="fact" data-reveal>
           <span>02</span>
           <h3>Photos stay on-device</h3>
           <p>Food classification runs locally with TensorFlow Lite (LiteRT). Meal photos and health metrics are not sent to a server or sold.</p>
         </article>
-        <article class="fact">
+        <article class="fact" data-reveal>
           <span>03</span>
           <h3>Free by architecture</h3>
           <p>On-device inference and offline-first keep running costs low enough to avoid subscriptions and ads.</p>
@@ -474,7 +497,7 @@ p{text-wrap:pretty}
       </div>
 
       <div class="showcase">
-        <div class="showcase-head">
+        <div class="showcase-head" data-reveal>
           <div>
             <p class="showcase-kicker">Inside the app</p>
             <h3>A look inside <em>Thryvo Cal.</em></h3>
@@ -486,27 +509,27 @@ p{text-wrap:pretty}
         </div>
 
         <div class="app-rail" tabindex="0" aria-label="Thryvo Cal app screenshots">
-          <figure class="app-shot">
+          <figure class="app-shot" data-reveal>
             <div class="phone"><img src="assets/img/thryvo-cal/app-shot-1.jpg" alt="Thryvo Cal AI food scanner screen" width="674" height="1200" loading="lazy"></div>
             <figcaption><span>01</span> AI Food Scanner</figcaption>
           </figure>
-          <figure class="app-shot">
+          <figure class="app-shot" data-reveal>
             <div class="phone"><img src="assets/img/thryvo-cal/app-home.jpg" alt="Thryvo Cal energy dashboard screen" width="674" height="1200" loading="lazy"></div>
             <figcaption><span>02</span> Energy Dashboard</figcaption>
           </figure>
-          <figure class="app-shot">
+          <figure class="app-shot" data-reveal>
             <div class="phone"><img src="assets/img/thryvo-cal/app-shot-3.jpg" alt="Thryvo Cal portion and plate sizer screen" width="674" height="1200" loading="lazy"></div>
             <figcaption><span>03</span> Portion &amp; Plate Sizer</figcaption>
           </figure>
-          <figure class="app-shot">
+          <figure class="app-shot" data-reveal>
             <div class="phone"><img src="assets/img/thryvo-cal/app-goals.jpg" alt="Thryvo Cal food library screen" width="674" height="1200" loading="lazy"></div>
             <figcaption><span>04</span> Desi &amp; Global Foods</figcaption>
           </figure>
-          <figure class="app-shot">
+          <figure class="app-shot" data-reveal>
             <div class="phone"><img src="assets/img/thryvo-cal/app-log.jpg" alt="Thryvo Cal meal timeline screen" width="674" height="1200" loading="lazy"></div>
             <figcaption><span>05</span> Meal Timeline</figcaption>
           </figure>
-          <figure class="app-shot">
+          <figure class="app-shot" data-reveal>
             <div class="phone"><img src="assets/img/thryvo-cal/app-macros.jpg" alt="Thryvo Cal weekly trends screen" width="674" height="1200" loading="lazy"></div>
             <figcaption><span>06</span> Weekly Trends</figcaption>
           </figure>
@@ -518,15 +541,15 @@ p{text-wrap:pretty}
   <section class="section" id="experience">
     <div class="wrap">
       <div class="section-head">
-        <div>
+        <div data-reveal>
           <p class="section-kicker">02 / Experience</p>
           <h2>A record of shipping things that <em>last.</em></h2>
         </div>
-        <p class="section-note">Roles across product, health tech, fintech and agency work.</p>
+        <p class="section-note" data-reveal>Roles across product, health tech, fintech and agency work.</p>
       </div>
 
       <ol class="timeline">
-        <li>
+        <li data-reveal>
           <div class="time">
             <time datetime="2026-08">Aug 2026 — Present</time>
           </div>
@@ -535,7 +558,7 @@ p{text-wrap:pretty}
             <p>Took Thryvo Cal from idea to closed testing on Google Play on my own: product, Flutter app, Supabase backend, Play Console release, and privacy and data deletion compliance. I also shipped a free macro calculator (BMR, TDEE and macros) and the product site.</p>
           </div>
         </li>
-        <li>
+        <li data-reveal>
           <div class="time">
             <time datetime="2026-01">Jan — Jul 2026</time>
             <span class="place">Malaysia, remote</span>
@@ -545,7 +568,7 @@ p{text-wrap:pretty}
             <p>The sole engineer on a health tech app that helps audit hospitals, taken from idea to prototype with Flutter, Dart, TypeScript, Supabase and PostgreSQL. I designed it to reduce the mental load of detecting hospital-associated infections, and iterated six times as the business logic changed.</p>
           </div>
         </li>
-        <li>
+        <li data-reveal>
           <div class="time">
             <time datetime="2023-09">Sep 2023 — Dec 2025</time>
             <span class="place">Dhaka</span>
@@ -555,7 +578,7 @@ p{text-wrap:pretty}
             <p>Worked on the Android and iOS consumer apps as they grew from 1k to 15k active users, with engagement up 29% and conversion up 18%. As the solo mobile engineer I shipped two major releases, raised performance from 58 to 120+ FPS, grew test coverage from 0% to 27.3% with test-driven development, and automated testing and deployment with GitHub Actions.</p>
           </div>
         </li>
-        <li>
+        <li data-reveal>
           <div class="time">
             <time datetime="2022-03">Mar 2022 — Oct 2023</time>
             <span class="place">Dhaka</span>
@@ -567,59 +590,59 @@ p{text-wrap:pretty}
         </li>
       </ol>
 
-      <p class="education"><strong>BSc in Computer Science and IT</strong> · Shanto-Mariam University of Creative Technology, 2023. CGPA 3.88 out of 4. ACM ICPC regional participant.</p>
+      <p class="education" data-reveal><strong>BSc in Computer Science and IT</strong> · Shanto-Mariam University of Creative Technology, 2023. CGPA 3.88 out of 4. ACM ICPC regional participant.</p>
     </div>
   </section>
 
   <section class="section" id="how">
     <div class="wrap">
       <div class="section-head">
-        <div>
+        <div data-reveal>
           <p class="section-kicker">03 / Approach</p>
           <h2>Small pieces, <em>carefully joined.</em></h2>
         </div>
-        <p class="section-note">Simple structure. Testable features. Complexity only when the app earns it.</p>
+        <p class="section-note" data-reveal>Simple structure. Testable features. Complexity only when the app earns it.</p>
       </div>
 
-      <p class="section-intro">I use small, focused pull requests and keep features in their own folders. I choose the simplest structure that stays testable, and I add complexity only when the app needs it.</p>
+      <p class="section-intro" data-reveal>I use small, focused pull requests and keep features in their own folders. I choose the simplest structure that stays testable, and I add complexity only when the app needs it.</p>
 
       <div class="approach-grid">
-        <article class="approach-card">
+        <article class="approach-card" data-reveal>
           <span class="num">01</span>
           <div>
             <h3>Architecture</h3>
             <p>Feature-first Clean MVVM with an offline-first repository.</p>
           </div>
         </article>
-        <article class="approach-card">
+        <article class="approach-card" data-reveal>
           <span class="num">02</span>
           <div>
             <h3>State</h3>
             <p>ChangeNotifier and Provider, kept close to the feature that owns them.</p>
           </div>
         </article>
-        <article class="approach-card">
+        <article class="approach-card" data-reveal>
           <span class="num">03</span>
           <div>
             <h3>Storage</h3>
             <p>SQLite on the device, with a Supabase backend.</p>
           </div>
         </article>
-        <article class="approach-card">
+        <article class="approach-card" data-reveal>
           <span class="num">04</span>
           <div>
             <h3>Quality</h3>
             <p>Unit tests with mocked repositories, run in plain Dart.</p>
           </div>
         </article>
-        <article class="approach-card">
+        <article class="approach-card" data-reveal>
           <span class="num">05</span>
           <div>
             <h3>On-device ML</h3>
             <p>TensorFlow Lite (LiteRT) for image classification, without sending photos to a server.</p>
           </div>
         </article>
-        <article class="approach-card">
+        <article class="approach-card" data-reveal>
           <span class="num">06</span>
           <div>
             <h3>Delivery</h3>
@@ -633,15 +656,15 @@ p{text-wrap:pretty}
   <section class="section" id="writing">
     <div class="wrap">
       <div class="section-head">
-        <div>
+        <div data-reveal>
           <p class="section-kicker">04 / Writing</p>
           <h2>Notes from the <em>workbench.</em></h2>
         </div>
-        <p class="section-note">Architecture, trade-offs, and the long road to a sync engine.</p>
+        <p class="section-note" data-reveal>Architecture, trade-offs, and the long road to a sync engine.</p>
       </div>
 
       <div class="posts">
-        <a class="post" href="https://thryvo.org/architectural_comparisons.html">
+        <a class="post" data-reveal href="https://thryvo.org/architectural_comparisons.html">
           <div>
             <span class="post-meta">Guide · Architecture</span>
             <h3>Architectural comparison guide</h3>
@@ -649,7 +672,7 @@ p{text-wrap:pretty}
           </div>
           <span class="post-link">Read the guide <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
         </a>
-        <a class="post" href="https://thryvo.org/thryvo-blog">
+        <a class="post" data-reveal href="https://thryvo.org/thryvo-blog">
           <div>
             <span class="post-meta">Journal · Building in public</span>
             <h3>The Thryvo blog</h3>
@@ -666,27 +689,96 @@ p{text-wrap:pretty}
   <div class="wrap">
     <div class="contact-grid">
       <div>
-        <p class="footer-kicker">Contact</p>
-        <h2>Let’s build something that works <em>offline.</em></h2>
-        <p class="footer-copy">I’m happy to hear from testers, other developers, and anyone working on offline-first apps.</p>
+        <p class="footer-kicker" data-reveal>Contact</p>
+        <h2 data-reveal>Let’s build something that works <em>offline.</em></h2>
+        <p class="footer-copy" data-reveal>I’m happy to hear from testers, other developers, and anyone working on offline-first apps.</p>
       </div>
 
       <div class="contact-links">
-        <a href="mailto:mominmostafa.g@outlook.com">Email <span>Say hello</span></a>
-        <a href="https://www.linkedin.com/in/al-momin-mostafa/">LinkedIn <span>Connect</span></a>
-        <a href="https://github.com/momin-mostafa">GitHub <span>See code</span></a>
-        <a href="https://x.com/thryvofficial">X <span>Follow</span></a>
-        <a href="Flutter_Engineer_Resume_Al-Momin_Mostafa.pdf" download="Al-Momin_Mostafa_Resume.pdf">Résumé <span>PDF</span></a>
+        <a href="mailto:mominmostafa.g@outlook.com" data-reveal>Email <span>Say hello</span></a>
+        <a href="https://www.linkedin.com/in/al-momin-mostafa/" data-reveal>LinkedIn <span>Connect</span></a>
+        <a href="https://github.com/momin-mostafa" data-reveal>GitHub <span>See code</span></a>
+        <a href="https://x.com/thryvofficial" data-reveal>X <span>Follow</span></a>
+        <a href="Flutter_Engineer_Resume_Al-Momin_Mostafa.pdf" download="Al-Momin_Mostafa_Resume.pdf" data-reveal>Résumé <span>PDF</span></a>
       </div>
     </div>
 
-    <div class="footer-bottom">
+    <div class="footer-bottom" data-reveal>
       <span>Based in Dhaka, Bangladesh</span>
       <span>© 2026 Al-Momin Mostafa</span>
       <a href="#top">Back to top ↑</a>
     </div>
   </div>
 </footer>
+
+<script>
+(function(){
+  if(!document.documentElement.classList.contains("motion-ready")) return;
+
+  var els=[].slice.call(document.querySelectorAll("[data-reveal]"));
+  if(!els.length) return;
+
+  for(var i=0;i<els.length;i++){
+    var el=els[i], parent=el.parentElement;
+    if(!parent) continue;
+    var sibs=[];
+    for(var j=0;j<parent.children.length;j++){
+      if(parent.children[j].hasAttribute("data-reveal")) sibs.push(parent.children[j]);
+    }
+    var idx=sibs.indexOf(el);
+    if(sibs.length>1 && idx>0) el.style.setProperty("--d",Math.min(idx,6)*70+"ms");
+  }
+
+  var hero=document.querySelector(".hero");
+  var visual=document.querySelector(".hero-visual");
+  var wantsParallax=!!(hero && visual && window.matchMedia("(prefers-reduced-motion: no-preference)").matches);
+  var ticking=false;
+
+  function check(){
+    ticking=false;
+    var vh=window.innerHeight || document.documentElement.clientHeight || 0;
+
+    for(var k=els.length-1;k>=0;k--){
+      var r=els[k].getBoundingClientRect();
+      if(r.top < vh-12 || r.bottom < 0){
+        els[k].classList.add("is-in");
+        els.splice(k,1);
+      }
+    }
+
+    if(wantsParallax){
+      var hr=hero.getBoundingClientRect();
+      var p=Math.min(Math.max(-hr.top/Math.max(hr.height,1),0),1);
+      visual.style.setProperty("--parallax",(p*24).toFixed(1)+"px");
+    }
+
+    if(!els.length && !wantsParallax){
+      removeEventListener("scroll",requestCheck);
+      removeEventListener("resize",requestCheck);
+    }
+  }
+
+  function requestCheck(){
+    if(!ticking){ ticking=true; requestAnimationFrame(check); }
+  }
+
+  document.addEventListener("focusin",function(e){
+    var t=e.target;
+    while(t && t!==document.body){
+      if(t.hasAttribute && t.hasAttribute("data-reveal")){
+        t.classList.add("is-in");
+        var ix=els.indexOf(t);
+        if(ix>-1) els.splice(ix,1);
+      }
+      t=t.parentElement;
+    }
+  });
+
+  addEventListener("scroll",requestCheck,{passive:true});
+  addEventListener("resize",requestCheck);
+  check();
+})();
+</script>
 
 <script>
 (function(){

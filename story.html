@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="The short story of Al-Momin Mostafa, a Flutter engineer building offline-first mobile apps, from a fifth-grade booklist to Thryvo Cal.">
+<meta name="theme-color" content="#F4F0E8">
+<title>The short story · Al-Momin Mostafa</title>
+<script>
+(function(){
+  var root=document.documentElement, stored=null;
+  try{stored=localStorage.getItem("theme");}catch(e){}
+  if(stored==="light"||stored==="dark") root.setAttribute("data-theme",stored);
+  var dark=stored==="dark"||(stored!=="light"&&window.matchMedia("(prefers-color-scheme: dark)").matches);
+  root.setAttribute("data-mode",dark?"dark":"light");
+  if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window){ root.classList.add("motion-ready"); }
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <div class="header-left">
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+      </button>
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">AM</span>
+        <span class="brand-text">
+          <strong>Al-Momin Mostafa</strong>
+          <span>Flutter engineer</span>
+        </span>
+      </a>
+    </div>
+
+    <nav class="nav" aria-label="Sections">
+      <a href="index.html#work">Work</a>
+      <a href="index.html#experience">Experience</a>
+      <a href="index.html#how">Approach</a>
+      <a href="index.html#writing">Writing</a>
+      <a href="story.html" aria-current="page">Story</a>
+    </nav>
+
+    <a class="btn btn-dark btn-small" href="Flutter_Engineer_Resume_Al-Momin_Mostafa.pdf" download="Al-Momin_Mostafa_Resume.pdf">
+      Résumé
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+    </a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="story-hero" id="top">
+    <div class="wrap">
+      <p class="eyebrow" data-reveal>The short story</p>
+      <h1 data-reveal>From a booklist to a <em>sync engine.</em></h1>
+      <p class="story-lede" data-reveal>Four moments that explain how I got here, and why I care about software that works offline.</p>
+      <div class="story-meta" data-reveal>
+        <span>2014 — Now</span>
+        <span>Four chapters</span>
+        <span>About a two-minute read</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="chapters-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div data-reveal>
+          <p class="section-kicker">Four chapters</p>
+          <h2 id="chapters-title">A short version of a <em>long road.</em></h2>
+        </div>
+        <p class="section-note" data-reveal>No detours. Just the moments that changed the direction.</p>
+      </div>
+
+      <ol class="chapters">
+        <li class="chapter" data-reveal>
+          <div class="chapter-year"><strong>2014</strong><span>Hello, world</span></div>
+          <div class="chapter-body">
+            <h2>Hello, world.</h2>
+            <p>In fifth grade I found a booklist on the back of a schoolbook and decided to read every title. That habit stuck. At 14 it led me to my first line of code. I don’t remember the script—only the feeling of watching it <strong>do something.</strong></p>
+          </div>
+        </li>
+        <li class="chapter" data-reveal>
+          <div class="chapter-year"><strong>2022</strong><span>The contest</span></div>
+          <div class="chapter-body">
+            <h2>The contest.</h2>
+            <p>I studied computer science, won a national programming contest, and competed at the ICPC regionals. Then I joined Parallaxlogic as a mobile developer, building booking, social and commerce apps. There I met offline-first storage—and the idea that an app shouldn’t fall apart when the signal does.</p>
+          </div>
+        </li>
+        <li class="chapter" data-reveal>
+          <div class="chapter-year"><strong>2024</strong><span>The MVP</span></div>
+          <div class="chapter-body">
+            <h2>The MVP.</h2>
+            <p>At biniyog.io I was the solo mobile engineer while the apps grew from 1k to 15k active users. I released the iOS app, shipped two major versions, and learned that shipping is mostly performance, tests and releases—<strong>maintenance done with care.</strong></p>
+          </div>
+        </li>
+        <li class="chapter" data-reveal>
+          <div class="chapter-year"><strong>Now</strong><span>Building offline</span></div>
+          <div class="chapter-body">
+            <h2>Building offline.</h2>
+            <p>Today I’m a founding engineer on Thryvo Cal, an offline-first calorie tracker that recognises Desi food from a photo. Same kid, same curiosity—except now the scripts keep working when the signal doesn’t.</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="story-close" data-reveal>
+        <p>Want the longer version? <em>It’s in the work.</em></p>
+        <div class="actions">
+          <a class="btn btn-light-line" href="index.html#work">See the work
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-light-line" href="index.html#experience">Read the experience
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div>
+        <p class="footer-kicker" data-reveal>Contact</p>
+        <h2 data-reveal>Let’s build something that works <em>offline.</em></h2>
+        <p class="footer-copy" data-reveal>I’m happy to hear from testers, other developers, and anyone working on offline-first apps.</p>
+      </div>
+
+      <div class="contact-links">
+        <a href="mailto:mominmostafa.g@outlook.com" data-reveal>Email <span>Say hello</span></a>
+        <a href="https://www.linkedin.com/in/al-momin-mostafa/" data-reveal>LinkedIn <span>Connect</span></a>
+        <a href="https://github.com/momin-mostafa" data-reveal>GitHub <span>See code</span></a>
+        <a href="https://x.com/thryvofficial" data-reveal>X <span>Follow</span></a>
+        <a href="Flutter_Engineer_Resume_Al-Momin_Mostafa.pdf" download="Al-Momin_Mostafa_Resume.pdf" data-reveal>Résumé <span>PDF</span></a>
+      </div>
+    </div>
+
+    <div class="footer-bottom" data-reveal>
+      <span>Based in Dhaka, Bangladesh</span>
+      <span>© 2026 Al-Momin Mostafa</span>
+      <a href="index.html">Back to portfolio ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>

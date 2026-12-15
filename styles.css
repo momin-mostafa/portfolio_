@@ -384,3 +384,10 @@ html.motion-ready [data-reveal].is-in{opacity:1;translate:0 0}
 
 .nav a[aria-current="page"]{color:var(--ink)}
 .nav a[aria-current="page"]::after{transform:scaleX(1)}
+
+/* ── Story chapter images ───────────────────────────── */
+.chapter-figure{margin:24px 0 0;max-width:440px}
+.chapter-figure img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:20px;border:1px solid var(--line);background:var(--surface);box-shadow:0 24px 50px -32px rgba(21,37,31,.4)}
+@media (max-width:760px){
+  .chapter-figure{max-width:100%}
+}
